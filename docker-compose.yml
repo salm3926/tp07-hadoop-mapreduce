@@ -1,0 +1,19 @@
+services:
+  hadoop:
+    image: tp07-hadoop:3.4.1
+    container_name: tp07-hadoop
+    hostname: hadoop
+    user: hadoop
+    entrypoint: ["/bin/bash", "/workspace/start-hadoop.sh"]
+    ports:
+      - "127.0.0.1:9870:9870"
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./:/workspace
+      - hadoop-storage:/tmp/hadoop-lab
+    environment:
+      PATH: /opt/miniconda/bin:/opt/hadoop/bin:/opt/hadoop/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      HADOOP_CONF_DIR: /tmp/tp07-conf
+      HADOOP_MAPRED_HOME: /opt/hadoop
+volumes:
+  hadoop-storage:
